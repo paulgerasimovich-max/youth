@@ -185,7 +185,7 @@ export function SermonScreen({ route, navigation }: ScreenProps<'Sermon'>) {
   );
 }
 
-const POST_TIMES = ['06:30', '07:00', '07:30', '08:00', '12:00', '15:30', '18:00', '20:00'];
+const POST_TIMES = ['07:00', '07:30', '08:00', '09:00', '10:00', '12:00', '15:30', '18:00', '20:00'];
 
 export function PostFormScreen({ route, navigation }: ScreenProps<'PostForm'>) {
   const s = useStore();
@@ -195,7 +195,7 @@ export function PostFormScreen({ route, navigation }: ScreenProps<'PostForm'>) {
   const [quote, setQuote] = useState(route.params.quote);
   const [note, setNote] = useState('');
   const [day, setDay] = useState(route.params.day ?? firstFree);
-  const [time, setTime] = useState('07:30');
+  const [time, setTime] = useState('10:00');
   const clash = s.db.posts.find((p) => p.day === day);
 
   const save = () => {

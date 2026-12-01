@@ -130,7 +130,7 @@ export function buildDemoDb(): { db: Db; deviceSecrets: DeviceSecret[] } {
     id: `p_${i}`,
     sermonId: sermon.id,
     day: week[i],
-    time: '07:30',
+    time: '10:00',
     quote: sermon.paragraphs[p.quote],
     note: p.note,
     authorId: p.author,
