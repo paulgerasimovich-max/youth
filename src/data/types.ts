@@ -29,7 +29,8 @@ export interface DailyPost {
   day: string; // ГГГГ-ММ-ДД
   time: string; // ЧЧ:ММ — когда придёт пуш
   quote: string;
-  note?: string; // мысль лидера к отрывку
+  tryIt?: string; // «Try it»: одно дело на сегодня и ободрение — отдельный блок, без имени автора
+  note?: string; // мысль лидера к отрывку (показывается от его имени)
   authorId: string;
   reactions: Reactions;
 }

@@ -53,8 +53,19 @@ export function PostScreen({ route }: ScreenProps<'Post'>) {
         </LinearGradient>
 
         <View style={{ paddingHorizontal: space.xl }}>
-          {post.note ? (
+          {post.tryIt ? (
             <View style={styles.note}>
+              <View style={styles.tryIcon}>
+                <Ionicons name="footsteps" size={19} color={colors.accent} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Txt v="label" color={colors.accent}>Try it</Txt>
+                <Txt v="body" style={{ marginTop: 3 }}>{post.tryIt}</Txt>
+              </View>
+            </View>
+          ) : null}
+          {post.note ? (
+            <View style={[styles.note, post.tryIt ? { marginTop: space.md } : null]}>
               <Avatar user={author} size={40} />
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -136,5 +147,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row', gap: space.md, backgroundColor: colors.surface, borderRadius: radius.lg, padding: space.lg, marginTop: -space.lg,
     boxShadow: '0 6px 18px rgba(32, 21, 46, 0.07)',
   },
+  tryIcon: { width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentSoft },
   comment: { flexDirection: 'row', gap: space.md, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.line },
 });

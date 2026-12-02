@@ -162,7 +162,7 @@ async function fetchEverything(userId: string, secrets: DeviceSecret[]) {
     users: profiles.map((p) => ({ id: p.id, name: p.name, role: p.role as Role, pastor: !!p.pastor, birthday: birthdayOf[p.id], agreed: !!p.agreed_at })),
     sermons: sermons.map((s) => ({ id: s.id, title: s.title, preacher: s.preacher, date: s.date, paragraphs: s.paragraphs })),
     posts: posts.map((p) => ({
-      id: p.id, sermonId: p.sermon_id ?? '', day: p.day, time: hhmmOf(p.publish_at), quote: p.quote, note: p.note ?? undefined,
+      id: p.id, sermonId: p.sermon_id ?? '', day: p.day, time: hhmmOf(p.publish_at), quote: p.quote, tryIt: p.try_it ?? undefined, note: p.note ?? undefined,
       authorId: p.author_id ?? '', reactions: postR[p.id] ?? {},
     })),
     comments: comments.map((c) => ({ id: c.id, postId: c.post_id, userId: c.user_id, body: c.body, createdAt: c.created_at })),
@@ -653,7 +653,7 @@ export function LiveStoreProvider({ children, onReviewAccess }: { children: Reac
           // чтобы у уже разосланного поста сохранилась отметка «уведомление ушло» и оно не пришло второй раз.
           await act(() =>
             supabase.from('daily_posts').upsert(
-              { sermon_id: p.sermonId || null, day: p.day, publish_at: combine(p.day, p.time), quote: p.quote, note: p.note ?? null },
+              { sermon_id: p.sermonId || null, day: p.day, publish_at: combine(p.day, p.time), quote: p.quote, try_it: p.tryIt ?? null, note: p.note ?? null },
               { onConflict: 'day' },
             ),
           );

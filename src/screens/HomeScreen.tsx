@@ -138,10 +138,19 @@ function TodayWord({ post }: { post: DailyPost }) {
         {sermon ? (
           <Txt v="small" color="rgba(255,255,255,0.85)" style={{ marginTop: 8 }}>From Sunday: {sermon.title}</Txt>
         ) : null}
+        {post.tryIt ? (
+          <View style={styles.tryIt}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Ionicons name="footsteps" size={13} color={colors.sun} />
+              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 11, letterSpacing: 1, color: colors.sun }}>TRY IT</Text>
+            </View>
+            <Txt v="body" color={colors.white} style={{ fontSize: 14, lineHeight: 20, marginTop: 4 }}>{post.tryIt}</Txt>
+          </View>
+        ) : null}
       </Pressable>
 
       {post.note ? (
-        <View style={styles.note}>
+        <View style={[styles.note, post.tryIt ? { marginTop: space.sm } : null]}>
           <Avatar user={author} size={30} ring="rgba(255,255,255,0.6)" />
           <View style={{ flex: 1 }}>
             <Txt v="smallBold" color={colors.white}>{author?.name.split(' ')[0]} says</Txt>
@@ -335,6 +344,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.sun, paddingHorizontal: 10, height: 26, borderRadius: radius.pill,
   },
   heroQuote: { fontFamily: fonts.bodyBold, fontSize: 19, lineHeight: 27, color: colors.white, marginTop: space.md },
+  tryIt: { marginTop: space.lg, padding: 12, borderRadius: radius.md, backgroundColor: 'rgba(32, 21, 46, 0.18)' },
   note: {
     flexDirection: 'row', gap: 10, marginTop: space.lg, padding: 12, borderRadius: radius.md, backgroundColor: 'rgba(32, 21, 46, 0.18)',
   },

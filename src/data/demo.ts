@@ -108,12 +108,12 @@ export function buildDemoDb(): { db: Db; deviceSecrets: DeviceSecret[] } {
     ],
   };
 
-  const postPlan: { quote: number; note?: string; author: string }[] = [
-    { quote: 0, note: 'Real question for today: what\'s your life actually built on?', author: SARAH },
-    { quote: 1, note: 'Read Jeremiah 17:7-8 today. It takes one minute.', author: SARAH },
+  const postPlan: { quote: number; tryIt?: string; note?: string; author: string }[] = [
+    { quote: 0, tryIt: 'Write down the one thing you lean on most. Then ask God to be under it. He holds.', note: 'Real question for today: what\'s your life actually built on?', author: SARAH },
+    { quote: 1, tryIt: 'Read Jeremiah 17:7-8 before you open any app today. One minute is enough to start.', author: SARAH },
     { quote: 2, note: 'Hard days don\'t mean God left. Keep going.', author: JORDAN },
     { quote: 3, note: 'What you do when no one\'s watching matters most.', author: SARAH },
-    { quote: 4, note: 'Try it tomorrow: Bible before phone. Just 5 minutes.', author: JORDAN },
+    { quote: 4, tryIt: 'Tomorrow morning: Bible before phone, just 5 minutes. Small roots still grow.', author: JORDAN },
     { quote: 5, note: 'If that\'s you right now, talk to one of us. We\'re here.', author: SARAH },
     { quote: 6, note: 'Pick one small step today. See you Sunday!', author: JORDAN },
   ];
@@ -132,6 +132,7 @@ export function buildDemoDb(): { db: Db; deviceSecrets: DeviceSecret[] } {
     day: week[i],
     time: '10:00',
     quote: sermon.paragraphs[p.quote],
+    tryIt: p.tryIt,
     note: p.note,
     authorId: p.author,
     reactions: i <= todayIdx ? reactionSets[i % reactionSets.length] : {},

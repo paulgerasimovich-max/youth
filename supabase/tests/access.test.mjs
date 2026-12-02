@@ -310,6 +310,17 @@ test('members see a post only after its release time', async () => {
   await denied(query(alice, `insert into public.comments (post_id, body) values ($1, 'early')`, [futurePost]), /row-level security/, 'comment on an unreleased post');
 });
 
+test('the "Try it" line of a post is written by leaders only', async () => {
+  await query(lena, `update public.daily_posts set try_it = 'Text one friend today.' where id = $1`, [pastPost]);
+  await query(lena, `update public.daily_posts set try_it = 'Not out yet.' where id = $1`, [futurePost]);
+  equal((await query(alice, `select try_it from public.daily_posts`)).map((r) => r.try_it), ['Text one friend today.'], 'a member reads it only on a released post');
+  await query(mallory, `update public.daily_posts set try_it = 'hacked' where id = $1`, [pastPost]);
+  equal((await one(lena, `select try_it from public.daily_posts where id = $1`, [pastPost])).try_it, 'Text one friend today.', 'a member cannot rewrite it');
+  await denied(query(mallory, `insert into public.daily_posts (day, publish_at, quote, try_it) values ('2026-01-03', now(), 'x', 'fake')`), /row-level security/, 'member adds a post with a try-it line');
+  await denied(query(lena, `update public.daily_posts set try_it = repeat('x', 601) where id = $1`, [pastPost]), /check constraint/, 'an endless try-it line');
+  await query(lena, `update public.daily_posts set try_it = null where id in ($1, $2)`, [pastPost, futurePost]);
+});
+
 test('reactions and comments are always under your own name', async () => {
   await query(alice, `insert into public.post_reactions (post_id, emoji) values ($1, '🙏')`, [pastPost]);
   await query(alice, `insert into public.comments (post_id, body) values ($1, 'Needed this')`, [pastPost]);

@@ -193,13 +193,14 @@ export function PostFormScreen({ route, navigation }: ScreenProps<'PostForm'>) {
   const days = weekDays().filter((d) => d >= today);
   const firstFree = days.find((d) => !s.db.posts.some((p) => p.day === d)) ?? days[0];
   const [quote, setQuote] = useState(route.params.quote);
+  const [tryIt, setTryIt] = useState('');
   const [note, setNote] = useState('');
   const [day, setDay] = useState(route.params.day ?? firstFree);
   const [time, setTime] = useState('10:00');
   const clash = s.db.posts.find((p) => p.day === day);
 
   const save = () => {
-    s.savePost({ sermonId: route.params.sermonId, day, time, quote: quote.trim(), note: note.trim() || undefined });
+    s.savePost({ sermonId: route.params.sermonId, day, time, quote: quote.trim(), tryIt: tryIt.trim() || undefined, note: note.trim() || undefined });
     s.showToast(`Scheduled for ${weekdayLong(day)}, ${formatHHMM(time)}.`);
     navigation.popTo('Sermons');
   };
@@ -210,7 +211,8 @@ export function PostFormScreen({ route, navigation }: ScreenProps<'PostForm'>) {
         <Header title="New daily post" />
         <View style={{ paddingHorizontal: space.xl, paddingTop: space.md }}>
           <Field label="The word" value={quote} onChangeText={setQuote} multiline style={{ minHeight: 190 }} hint="You can trim or tweak it." />
-          <Field label="Your thought (optional)" placeholder="A question, a challenge, a verse to read." value={note} onChangeText={setNote} multiline style={{ minHeight: 90 }} />
+          <Field label="Try it (optional)" placeholder="One small thing to do today. End with something encouraging." value={tryIt} onChangeText={setTryIt} multiline style={{ minHeight: 90 }} hint="Shows as its own block, without your name." />
+          <Field label="Your thought (optional)" placeholder="A question or a note from you." value={note} onChangeText={setNote} multiline style={{ minHeight: 90 }} hint="Shows with your name and photo." />
           <DayPicker label="Which day" value={day} onChange={setDay} days={days} />
           <TimePicker label="Notification time" value={time} onChange={setTime} times={POST_TIMES} />
           {clash ? (
